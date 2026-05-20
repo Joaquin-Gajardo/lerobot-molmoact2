@@ -150,6 +150,8 @@ class PolicyServer(services_pb2_grpc.AsyncInferenceServicer):
 
         start = time.perf_counter()
         self.policy = policy_class.from_pretrained(policy_specs.pretrained_name_or_path)
+        for key, value in policy_specs.policy_overrides.items():
+            setattr(self.policy.config, key, value)
         self.policy.to(self.device)
 
         # Load preprocessor and postprocessor, overriding device to match requested device

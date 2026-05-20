@@ -143,6 +143,12 @@ class RobotClientConfig:
         metadata={"help": f"Name of aggregate function to use. Options: {list(AGGREGATE_FUNCTIONS.keys())}"},
     )
 
+    # Policy config overrides applied on the server after loading the pretrained model
+    policy_overrides: dict = field(
+        default_factory=dict,
+        metadata={"help": "Policy config key-value overrides to apply on the server after from_pretrained"},
+    )
+
     # Debug configuration
     debug_visualize_queue_size: bool = field(
         default=False, metadata={"help": "Visualize the action queue size"}
